@@ -6,6 +6,12 @@ A private chat for exactly two people. No email, no password, no Supabase Auth. 
 **Chat:** text, emoji, "thinking of you" nudges, photos (auto-resized), videos (up to 50 MB), voice notes (up to 5 min), captions, full-screen photo view, Enter to send.
 **Long distance:** partner's local time and time difference, online / last-seen, status and mood, days together, countdown to your next meeting, optional approximate distance (location rounded to ~10 km, opt-in, can be switched off), browser notifications and tab-title unread count, installable on a phone's home screen (PWA).
 
+## What's inside (v3)
+- **Chat:** reactions (⋯ menu or double-tap for ❤️), replies, unsend your own messages, "Seen ✓", "is typing…", emoji picker, photos, videos, voice notes.
+- **Cute:** hugs 🤗, kisses 💋, "miss you" 🥺 and "thinking of you" 💗 that rain emoji on both screens, confetti on milestones (50, 100, 200… days together, and the day you meet).
+- **Together:** question of the day (you see their answer once you've answered), shared bucket list ✨, memories gallery 📸, status/mood, local time, countdown, optional distance.
+- Unsending hides a message for both of you; the media file itself stays in storage.
+
 ## Recovery code
 When you create or join a space you get a personal recovery code (`XXXX-XXXX-XXXX-XXXX`). Save it. If you lose your phone or clear your browser, tap **Use a recovery code** on the start screen: that device gets back in, the old device is signed out, and you receive a fresh code. You can make a new code any time from the side panel (the old one stops working). Only a hash of the code is stored, so nobody, including you, can look it up later.
 

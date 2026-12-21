@@ -100,6 +100,15 @@
           <div class="status-row"><input id="status-text" type="text" maxlength="60" placeholder="e.g. missing you" aria-label="Status text"><button id="save-status" class="mini-save" type="button">Set</button></div>
         </div>
 
+        <div class="ld-card" id="daily-card">
+          <div class="eyebrow">QUESTION OF THE DAY</div>
+          <div class="ld-q" id="daily-q">…</div>
+          <textarea id="daily-input" rows="2" maxlength="500" placeholder="Your answer…" aria-label="Your answer"></textarea>
+          <div class="status-row"><span class="ld-line" id="daily-partner" style="flex:1"></span><button id="daily-save" class="mini-save" type="button">Save</button></div>
+        </div>
+
+        <div class="side-actions"><button id="open-wishes" class="ld-btn" type="button">✨ Our bucket list</button><button id="open-memories" class="ld-btn" type="button">📸 Our memories</button></div>
+
         <div id="invite-box" class="invite-box"><span class="eyebrow">INVITE YOUR PERSON</span><p>Share this one-time code with your partner. It stops working as soon as they join.</p><div class="code-row"><strong id="room-code">------</strong><button id="copy-code" title="Copy invitation code" aria-label="Copy invitation code">▢</button></div></div>
 
         <button id="new-recovery" class="text-button side-link">🔑 Get a new recovery code</button>
@@ -118,13 +127,19 @@
         <div id="messages" class="messages" aria-live="polite"><div class="empty-state"><span>♡</span><h3>Your story starts here</h3><p>Send the first little hello.</p></div></div>
         <div class="composer-wrap">
           <div class="quick-reactions" aria-label="Quick messages">
-            <button type="button" id="nudge-button" class="nudge">💗 thinking of you</button>
-            <button type="button" data-emoji="🥰">🥰</button><button type="button" data-emoji="😘">😘</button><button type="button" data-emoji="🫶">🫶</button>
+            <button type="button" data-nudge="is thinking of you 💗" class="nudge">💗 thinking of you</button>
+            <button type="button" data-nudge="sends you a big hug 🤗" class="nudge">🤗 hug</button>
+            <button type="button" data-nudge="sends you a kiss 💋" class="nudge">💋 kiss</button>
+            <button type="button" data-nudge="misses you 🥺" class="nudge">🥺 miss you</button>
             <button type="button" data-text="Good morning ☀️">☀️</button><button type="button" data-text="Good night 🌙 sweet dreams">🌙</button>
           </div>
+          <div id="typing-line" class="typing-line hidden"></div>
+          <div id="reply-bar" class="reply-bar hidden"><span>↩ Replying to <b id="reply-who"></b>: <i id="reply-snippet"></i></span><button type="button" id="reply-cancel" aria-label="Cancel reply">✕</button></div>
+          <div id="emoji-pop" class="emoji-pop hidden"></div>
           <form id="message-form" class="composer">
             <button type="button" id="attach-btn" class="round-btn" aria-label="Send a photo or video" title="Photo or video">📎</button>
             <input id="file-input" type="file" accept="image/*,video/*" multiple hidden>
+            <button type="button" id="emoji-btn" class="round-btn" aria-label="Emoji" title="Emoji">😊</button>
             <textarea id="message-input" rows="1" maxlength="2000" placeholder="Write a little something..." aria-label="Write a message"></textarea>
             <button type="button" id="mic-btn" class="round-btn" aria-label="Record a voice note" title="Voice note">🎙️</button>
             <button class="send-button" id="send-btn" type="submit" aria-label="Send message">➤</button>
@@ -162,6 +177,28 @@
       <div class="modal-actions"><button id="recovery-copy" type="button" class="secondary-button">Copy</button><button id="recovery-download" type="button" class="secondary-button">Download</button></div>
       <label class="check"><input id="recovery-ack" type="checkbox"> I saved it somewhere safe</label>
       <div class="modal-actions"><button id="recovery-done" type="button" class="primary-button small" disabled>Done</button></div>
+    </div>
+  </div>
+
+  <div id="msg-menu" class="msg-menu hidden" role="menu">
+    <div class="menu-emojis"><button data-r="❤️">❤️</button><button data-r="😂">😂</button><button data-r="😮">😮</button><button data-r="🥺">🥺</button><button data-r="😢">😢</button><button data-r="👍">👍</button></div>
+    <div class="menu-actions"><button id="menu-reply">↩ Reply</button><button id="menu-copy">⧉ Copy</button><button id="menu-delete" class="danger">🗑 Unsend</button></div>
+  </div>
+
+  <div id="wishes-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Our bucket list">
+    <div class="modal-card">
+      <h3>Our bucket list ✨</h3>
+      <form id="wish-form" class="wish-form"><input id="wish-input" type="text" maxlength="120" placeholder="Something we want to do together…" autocomplete="off"><button class="mini-save" type="submit">Add</button></form>
+      <ul id="wish-list" class="wish-list"></ul>
+      <div class="modal-actions"><button id="wishes-close" type="button" class="secondary-button">Close</button></div>
+    </div>
+  </div>
+
+  <div id="memories-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Our memories">
+    <div class="modal-card wide">
+      <h3>Our memories 📸</h3>
+      <div id="memories-grid" class="memories-grid"></div>
+      <div class="modal-actions"><button id="memories-close" type="button" class="secondary-button">Close</button></div>
     </div>
   </div>
 
