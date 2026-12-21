@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8edf0" />
+  <meta name="description" content="A private little space for two hearts." />
+  <title>Our Little Space ♡</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="extra.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Our Little Space home"><span class="brand-mark">♡</span><span>our little space<small>a place for just us</small></span></a>
+      <div class="top-actions"><span class="privacy-pill"><span class="dot"></span> just the two of us</span><button id="leave-device" class="text-button hidden">Leave this device</button></div>
+    </header>
+
+    <section id="auth-view" class="auth-layout">
+      <div class="welcome-copy">
+        <div class="eyebrow">A LITTLE CORNER OF THE INTERNET</div>
+        <h1>Somewhere<br>only <em>we</em> know.</h1>
+        <p>A soft, private place to leave little messages, voice notes and photos, and feel close — even from far away.</p>
+        <div class="tiny-note"><span>♡</span> no accounts, just the two of you</div>
+      </div>
+      <div class="auth-card">
+        <div class="card-flower">✿</div>
+        <h2>Make a little space</h2>
+        <p class="muted">No accounts or passwords. Just your username and one one-time code.</p>
+        <form id="create-room-form">
+          <label>Your username<input id="create-name" type="text" maxlength="24" placeholder="Choose your username" required></label>
+          <button class="primary-button" id="create-room" type="submit">Create our space <span>♡</span></button>
+        </form>
+        <p class="switch-auth">Already have an invitation? <button id="show-join" class="inline-link" type="button">Join your person</button></p>
+        <p class="switch-auth">Lost access to your space? <button id="show-recover" class="inline-link" type="button">Use a recovery code</button></p>
+        <p id="entry-message" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="pair-view" class="pair-layout hidden">
+      <div class="pair-heading"><div class="eyebrow">YOUR LITTLE UNIVERSE</div><h1>Find<br>your <em>person.</em></h1><p>Enter the one-time code they shared with you.</p></div>
+      <div class="pair-card">
+        <form id="join-form" class="join-form">
+          <label>Your username<input id="join-name" type="text" maxlength="24" placeholder="Your name" required></label>
+          <label>Your one-time code<input id="invite-code" type="text" maxlength="16" placeholder="Code from your partner" autocomplete="off" required></label>
+          <button id="join-button" class="secondary-button" type="submit">Join your person ♡</button>
+        </form>
+        <p id="pair-message" class="message" role="status"></p>
+        <button id="back-entry" class="inline-link" type="button">← Back</button>
+      </div>
+    </section>
+
+    <section id="recover-view" class="pair-layout hidden">
+      <div class="pair-heading"><div class="eyebrow">WELCOME BACK</div><h1>Find your<br><em>way home.</em></h1><p>Enter the recovery code you saved when you made or joined your space. This device gets access again and any old device is signed out.</p></div>
+      <div class="pair-card">
+        <form id="recover-form" class="join-form">
+          <label>Your recovery code<input id="recover-code" type="text" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" required></label>
+          <button id="recover-button" class="secondary-button" type="submit">Get back in ♡</button>
+        </form>
+        <p id="recover-message" class="message" role="status"></p>
+        <button id="back-entry-2" class="inline-link" type="button">← Back</button>
+      </div>
+    </section>
+
+    <section id="chat-view" class="chat-layout hidden">
+      <aside class="side-panel" id="side-panel">
+        <div class="side-title"><span class="mini-heart">♡</span><div><strong>our space</strong><small>private little universe</small></div><button id="close-side" class="icon-btn only-mobile" aria-label="Close details">✕</button></div>
+
+        <div class="ld-card partner-card">
+          <div class="person-row"><span class="avatar avatar-them" id="partner-avatar">♡</span><span><b id="partner-name">Your person</b><small id="partner-presence">waiting…</small></span></div>
+          <div class="ld-line" id="partner-time"></div>
+          <div class="ld-line" id="partner-status"></div>
+        </div>
+
+        <div class="ld-card">
+          <div class="ld-stats">
+            <div><b id="days-together">—</b><small>days together</small></div>
+            <div><b id="countdown-days">—</b><small id="countdown-label">until we meet</small></div>
+          </div>
+          <button id="edit-dates" class="text-button">✎ Set our dates</button>
+        </div>
+
+        <div class="ld-card">
+          <div class="eyebrow">DISTANCE</div>
+          <div class="ld-line" id="distance-text">Not shared yet</div>
+          <button id="share-location" class="text-button">📍 Share my approximate location</button>
+        </div>
+
+        <div class="ld-card">
+          <div class="eyebrow">MY STATUS</div>
+          <div class="status-chips" id="status-chips">
+            <button type="button" data-e="😊">😊</button><button type="button" data-e="🥰">🥰</button><button type="button" data-e="😴">😴</button><button type="button" data-e="💼">💼</button><button type="button" data-e="🚌">🚌</button><button type="button" data-e="🍽️">🍽️</button><button type="button" data-e="🏋️">🏋️</button><button type="button" data-e="😢">😢</button>
+          </div>
+          <div class="status-row"><input id="status-text" type="text" maxlength="60" placeholder="e.g. missing you" aria-label="Status text"><button id="save-status" class="mini-save" type="button">Set</button></div>
+        </div>
+
+        <div id="invite-box" class="invite-box"><span class="eyebrow">INVITE YOUR PERSON</span><p>Share this one-time code with your partner. It stops working as soon as they join.</p><div class="code-row"><strong id="room-code">------</strong><button id="copy-code" title="Copy invitation code" aria-label="Copy invitation code">▢</button></div></div>
+
+        <button id="new-recovery" class="text-button side-link">🔑 Get a new recovery code</button>
+        <button id="enable-notify" class="text-button side-link">🔔 Turn on notifications</button>
+        <div class="side-footer">a little love, sent over the internet <span>♡</span></div>
+      </aside>
+
+      <section class="conversation">
+        <div class="conversation-head">
+          <div class="head-main">
+            <h2 id="chat-title">You & your person <span>♡</span></h2>
+            <p id="head-sub">Every little thought has a home here.</p>
+          </div>
+          <button id="open-side" class="today-label only-mobile" aria-label="Open details"><span>✿</span> details</button>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"><div class="empty-state"><span>♡</span><h3>Your story starts here</h3><p>Send the first little hello.</p></div></div>
+        <div class="composer-wrap">
+          <div class="quick-reactions" aria-label="Quick messages">
+            <button type="button" id="nudge-button" class="nudge">💗 thinking of you</button>
+            <button type="button" data-emoji="🥰">🥰</button><button type="button" data-emoji="😘">😘</button><button type="button" data-emoji="🫶">🫶</button>
+            <button type="button" data-text="Good morning ☀️">☀️</button><button type="button" data-text="Good night 🌙 sweet dreams">🌙</button>
+          </div>
+          <form id="message-form" class="composer">
+            <button type="button" id="attach-btn" class="round-btn" aria-label="Send a photo or video" title="Photo or video">📎</button>
+            <input id="file-input" type="file" accept="image/*,video/*" multiple hidden>
+            <textarea id="message-input" rows="1" maxlength="2000" placeholder="Write a little something..." aria-label="Write a message"></textarea>
+            <button type="button" id="mic-btn" class="round-btn" aria-label="Record a voice note" title="Voice note">🎙️</button>
+            <button class="send-button" id="send-btn" type="submit" aria-label="Send message">➤</button>
+          </form>
+          <div id="rec-bar" class="rec-bar hidden"><span class="rec-dot"></span><b id="rec-time">0:00</b><span class="rec-hint">Recording a voice note…</span><button type="button" id="rec-cancel" class="rec-cancel">Cancel</button><button type="button" id="rec-send" class="rec-send">Send ➤</button></div>
+        </div>
+      </section>
+    </section>
+    <footer class="page-footer">made with a little extra love <span>♡</span></footer>
+  </main>
+
+  <div id="media-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Send media">
+    <div class="modal-card">
+      <div id="media-preview" class="media-preview"></div>
+      <input id="media-caption" type="text" maxlength="300" placeholder="Add a caption (optional)">
+      <div class="modal-actions"><span id="media-count" class="muted-small"></span><button id="media-cancel" type="button" class="secondary-button">Cancel</button><button id="media-send" type="button" class="primary-button small">Send ♡</button></div>
+    </div>
+  </div>
+
+  <div id="dates-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Our dates">
+    <div class="modal-card">
+      <h3>Our dates ♡</h3>
+      <label>Together since<input id="date-since" type="date"></label>
+      <label>Next time we meet<input id="date-meet" type="date"></label>
+      <label>What are we doing?<input id="date-label" type="text" maxlength="60" placeholder="e.g. Weekend in Paris"></label>
+      <div class="modal-actions"><button id="dates-cancel" type="button" class="secondary-button">Cancel</button><button id="dates-save" type="button" class="primary-button small">Save</button></div>
+    </div>
+  </div>
+
+  <div id="recovery-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Recovery code">
+    <div class="modal-card">
+      <h3>Save your recovery code 🔑</h3>
+      <p class="muted-small" style="margin:6px 0 14px;line-height:1.6;display:block">There are no accounts, so this code is the only way back into your space if you lose this phone or clear your browser. Keep it somewhere safe and private. Anyone with it can get into your space as you.</p>
+      <div class="recovery-code" id="recovery-code-text">----</div>
+      <div class="modal-actions"><button id="recovery-copy" type="button" class="secondary-button">Copy</button><button id="recovery-download" type="button" class="secondary-button">Download</button></div>
+      <label class="check"><input id="recovery-ack" type="checkbox"> I saved it somewhere safe</label>
+      <div class="modal-actions"><button id="recovery-done" type="button" class="primary-button small" disabled>Done</button></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button id="lightbox-close" class="icon-btn" aria-label="Close">✕</button><div id="lightbox-content"></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
